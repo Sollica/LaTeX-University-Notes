@@ -998,12 +998,23 @@ right=15mm]{geometry}
 		\[(-x)'=(-x)'+\vv{0}=(-x)'+(x+(-x))=((-x)'+x)+(-x)=\vv{0}+(-x)=(-x)\]
 	\end{proof}
 	\[\forall\alpha\in F\ \alpha\cdot\vv{0}=\vv{0}\]
-	\[\forall\alpha\in F, x\in V\ \alpha\cdot(-x)=-(\alpha\cdot x)\]
+	\begin{proof}
+		\[\alpha\vv{0}+(-\alpha\vv{0})=\vv{0}=\alpha(\vv{0}+\vv{0})+(-\alpha\vv{0})=\alpha\vv{0}+\alpha\vv{0}+(-\alpha\vv{0})=\alpha\vv{0}+\vv{0}=\alpha\vv{0}\]
+	\end{proof}
 	\[\forall x\in V\ 0\cdot x=\vv{0}\]
 	\begin{proof}
-		\[\lambda\vv{0}+(-\lambda\vv{0})=\vv{0}=\lambda(\vv{0}+\vv{0})+(-\lambda\vv{0})=\lambda\vv{0}+\lambda\vv{0}+(-\lambda\vv{0})=\lambda\vv{0}+\vv{0}=\lambda\vv{0}\]
+		\[0\cdot x = (0 + 0)\cdot x=0\cdot x+0\cdot x\implies 0\cdot x +
+		(-(0\cdot x))=0\cdot x + 0\cdot x+ (-(0\cdot x))=0\cdot x=\vv{0}\]
+	\end{proof}
+	\[\forall\alpha\in F, x\in V\ \alpha\cdot(-x)=-(\alpha\cdot x)\]
+	\begin{proof}
+		\[(-\alpha)\cdot x+\alpha\cdot x=(-\alpha+\alpha)\cdot x=0\cdot
+		x=\vv{0}\implies (-\alpha)\cdot x=-(\alpha\cdot x)\]
 	\end{proof}
 	\[\forall x\in V\ (-1)\cdot x=-x\]
+	\begin{proof}
+		\[(-1)\cdot x+x=(-1)\cdot x+1\cdot x=(-1+1)\cdot x=0\cdot x=\vv{0}\]
+	\end{proof}
 \end{statement}
 \begin{definition}
 	Пусть $V$ -- векторное пространство над полем $F$. Подмножество
@@ -1079,5 +1090,161 @@ right=15mm]{geometry}
 \begin{definition}
 	Системой векторов называется множество векторов, в котором возможны повторения.
 \end{definition}
+\begin{statement}
+	Пусть $v_1,\ldots,v_m\in V$, тогда эквивалентны утверждения:
+	\begin{enumerate}[itemsep=0pt]
+		\item $\exists\,(\alpha_1,\ldots,\alpha_m)\in F^m$, где
+			$\alpha_i\neq0$ со свойством $\alpha_1v_1+\ldots+\alpha_mv_m=\vv{0}$;
+		\item $v_i\in\langle v_1,\ldots,v_{i-1},v_{i+1},\ldots,v_m\rangle$.
+	\end{enumerate}
+	\begin{proof}
+		Так как $\alpha_i\neq0$, то:
+		\[v_i=-\frac{\alpha_1}{\alpha_i}v_1-\ldots-\frac{\alpha_{i-1}}{\alpha_i}v_{i-1}-\frac{\alpha_{i+1}}{\alpha_i}v_{i+1}-\ldots-\frac{\alpha_m}{\alpha_i}v_m\implies
+		v_i\in\langle v_1,\ldots,v_{i-1},v_{i+1},\ldots,v_m\rangle\]
+		Если $v_i\in\langle v_1,\ldots,v_{i-1},v_{i+1},\ldots,v_m\rangle$,
+		то
+		$v_i=\beta_1v_1+\ldots+\beta_{i-1}v_{i-1}+\beta_{i+1}v_{i+1}+\ldots+\beta_mv_m$.
+		Тогда есть нетривиальная линейная комбинация, равная нулю:
+		\[\beta_1v_1+\ldots+\beta_{i-1}v_{i-1}-1\cdot
+		v_i+\beta_{i+1}v_{i+1}+\ldots+\beta_mv_m=\vv{0}\]
+	\end{proof}
+\end{statement}
+\begin{consequence}[Критерий линейной зависимости]
+	Векторы $v_1,\ldots,v_m\in V$ линейно зависимы тогда и только тогда,
+	когда $\exists\,i\colon v_i$ -- линейная комбинация остальных.
+\end{consequence}
+\begin{lemma}[Основная лемма о линейной зависимости]
+	Пусть $v_1,\ldots,v_m$ и $w_1,\ldots,w_n$ -- системы векторов в $V$,
+	причём $m<n$. Пусть $\forall i\in\{1,\ldots,n\}\  w_i\in\langle
+	v_1,\ldots,v_m\rangle$, тогда $w_1,\ldots,w_n$ линейно зависимы.
+	\begin{proof}
+		\[w_i=a_{1i}v_1+\ldots+a_{mi}v_m=(v_1,\ldots,v_m)
+			\begin{pmatrix}
+				a_{1i}\\
+				\vdots\\
+				a_{mi}
+		\end{pmatrix}\]
+		Тогда можем записать $(w_1,\ldots,w_n)=(v_1,\ldots,v_m)\cdot A$,
+		где $A\in\mat_{m\times n}(F)$. Поскольку $m<n$, ОСЛУ $Ax=\vv{0}$
+		имеет ненулевое решение $z=(z_1,\ldots,z_n)^T\in
+		F^n\setminus\{\vv{0}\}$. Домножая на $(v_1,\ldots,v_m)\cdot A$
+		справа, получаем:
+		\[(w_1,\ldots,w_n)z=(v_1,\ldots,v_m)Az=\vv{0}\]
+		Отсюда $z_1w_1+\ldots+z_nw_n=\vv{0}\implies w_1,\ldots,w_n$ линейно зависимы.
+	\end{proof}
+\end{lemma}
+\begin{definition}
+	Подмножество (система векторов) $S\subseteq V$ называется базисом
+	векторного пространства $V$, если $S$ линейно независимо и $\langle
+	S\rangle=V$.
+\end{definition}
+\begin{definition}
+	Стандартным базисом в $F^n$ называется $e_1,\ldots,e_n$.
+\end{definition}
+\begin{definition}
+	Векторное пространство $V$ называется конечномерным, если в нём есть
+	конечный базис, и бесконечномерным иначе.
+\end{definition}
+\begin{statement}
+	Пусть $V$ -- конечномерное векторное пространство, тогда все базисы
+	в $V$ содержат одинаковое число векторов.
+	\begin{proof}
+		Если $V$ конечномерно, то в нём конечный базис $e_1,\ldots,e_n$.
+		Пусть $S\subseteq V$ -- другой базис, тогда $S\subseteq\langle
+		e_1,\ldots,e_n\rangle$, то есть по ОЛЛЗ любые $n+1$ векторов в $S$
+		линейно зависимы, тогда $\abs{S}\leqslant n$. Пусть
+		$S=\{e_1',\ldots,e_m'\},\ m\leqslant n$. Так как
+		$e_1,\ldots,e_n\in\langle e_1',\ldots,e_n'\rangle$, по ОЛЛЗ
+		получаем $m\geqslant n$, то есть $m=n$.
+	\end{proof}
+\end{statement}
+\begin{definition}
+	Размерностью конечномерного векторного пространства $V$ называется
+	число элементов в его базисе.
+\end{definition}
+\begin{statement}
+	Пусть $e_1,\ldots,e_n\in V$, $e_1,\ldots,e_n$ -- базис в $V$
+	тогда и только тогда, когда $\forall v\in V\ \exists!$ представление
+	вида $v=\alpha_1e_1+\ldots+\alpha_ne_n$.
+	\begin{proof}
+		Пусть для некоторого $v\in V$ есть два представления
+		$v=\alpha_1e_1+\ldots+\alpha_ne_n=\alpha_1'e_1+\ldots+\alpha_n'e_n$.
+		Тогда
+		$(\alpha_1-\alpha_1')e_1+\ldots+(\alpha_n-\alpha'_n)e_n=\vv{0}$, но
+		поскольку $e_1,\ldots,e_n$ -- базис, такое возможно только если
+		$\forall i\in\{1,\ldots,n\}\ \alpha_i=\alpha_i'$.\par
+
+		Пусть $\forall v\in V\ \exists!$ представление вида
+		$v=\alpha_1e_1+\ldots+\alpha_ne_n$. Тогда при $v=\vv{0}$ также есть
+		единственное представление $\vv{0}=0\cdot e_1+\ldots+0\cdot e_n$,
+		откуда $e_1,\ldots,e_n$ линейно независимы.
+	\end{proof}
+\end{statement}
+\begin{lemma}\label{Дополнительный вектор в базисе можно вырахить через базис}
+	Пусть $v, v_1,\ldots,v_n\in V$ и $v\in\langle
+	v_1,\ldots,v_n\rangle$, тогда $\langle v,
+	v_1,\ldots,v_n\rangle=\langle v_1,\ldots,v_n\rangle$.
+	\begin{proof}
+		Если $x\in\langle v_1,\ldots,v_n\rangle$, то
+		$x=\alpha_1v_1+\ldots+\alpha_nv_n=0\cdot
+		v+\alpha_1v_1+\ldots+\alpha_nv_n\implies x\in\langle v,
+		v_1,\ldots,v_n\rangle$.\par
+
+		Пусть $v\in\langle v_1,\ldots,v_n\rangle\implies
+		v=\beta_1v_1+\ldots+\beta_nv_n$, тогда:
+		\begin{multline*}
+			\forall x\in \langle v,v_1,\ldots,v_n\rangle\ x=\alpha
+			v+\alpha_1v_1+\ldots+\alpha_nv_n=\alpha(\beta_1v_1+\ldots+\beta_nv_n)+\alpha_1v_1+\ldots+\alpha_nv_n=\\=(\alpha\beta_1+\alpha_1)v_1+\ldots+(\alpha\beta_n+\alpha_n)v_n\implies
+			x\in\langle v_1,\ldots,v_n\rangle
+		\end{multline*}
+	\end{proof}
+\end{lemma}
+\begin{statement}
+	Из всякой конечной системы векторов можно выбрать базис из их
+	линейной оболочки.
+	\begin{proof}
+		Пусть $S=\{v_1,\ldots,v_m\}$ -- система векторов. При $m=1$
+		$S=\{v_1\}$. Если $v_1=\vv{0}$, то $\langle
+		S\rangle=\langle\vv{0}\rangle=\{\vv{0}\}$, то есть в качестве
+		базиса можно взять $\varnothing$. Если $v_1\neq\vv{0}$, то $S$
+		линейно независима, то есть $S$ -- базис. Пусть верно для значений,
+		меньших, $m$, докажем для $m$. Если $S$ линейно независима, то уже
+		базис. Если $S$ линейно зависима, то $\exists\, v_i\in S\colon
+		v_i\in \langle S\setminus \{v_i\}\rangle$. Тогда по лемме
+		\ref{Дополнительный вектор в базисе можно вырахить через базис}
+		$\langle S\rangle=\langle S\setminus \{v_i\}\rangle$, а по
+		предположению индукции в $S\setminus \{v_i\}$ можно выбрать базис.
+	\end{proof}
+\end{statement}
+\begin{statement}
+	Если $\dim V<\infty$, то всякую линейно независимую систему векторов
+	в $V$ можно дополнить до базиса в $V$.
+	\begin{proof}
+		Пусть $v_1,\ldots,v_m$ -- линейно независимая система в $V$. Так
+		как $\dim V<\infty$, в $V$ есть конечный базис. Пусть
+		$e_1,\ldots,e_n$ -- какой-то базис в $V$. Рассмотрим систему
+		векторов $v_1,\ldots,v_m,e_1,\ldots,e_n$. Пройдёмся по этим
+		векторам слева направо и выбросим из системы те, которые
+		принадлежат линейной оболочке предыдущих не выброшенных, при этом:
+		\begin{enumerate}
+			\item Линейная оболочка всей системы сохраняется и равна $\langle
+				v_1,\ldots,v_m,e_1,\ldots,e_n\rangle=V$;
+			\item Векторы $v_1,\ldots,v_m$ останутся в системе, так как они
+				линейно независимы;
+			\item В новой системе никакой вектор не является линейной
+				комбинацией предыдущих.
+		\end{enumerate}
+		Пусть $S'$ -- новая система, тогда $S'\supseteq\{v_1,\ldots,v_m\}$
+		из пункта (2). Покажем, что $S'$ -- базис в $V$. Пусть
+		$S'=\{v_1,\ldots,v_m,e_{i_1}, \ldots,e_{i_k}\}$. Из (1) $\langle
+		S'\rangle=V$. Пусть набор $(\alpha_1,
+		\ldots,\alpha_m,\beta_1,\ldots,\beta_k)\neq(0,\ldots,0)$ таков, что
+		$\alpha_1v_1+\ldots+\alpha_mv_m+\beta_1e_{i_1}+\ldots+\beta_ke_{i_k}=\vv{0}$.
+		Так как $v_1,\ldots,v_m$ линейно независимы, $\exists\,t\colon
+		\beta_t\neq0$. Выберем максимальный $t$, удовлетворяющий этому
+		свойству, тогда $e_{i_t}$ является линейной комбинацией предыдущих,
+		противоречие.
+	\end{proof}
+\end{statement}
 
 \end{document}
