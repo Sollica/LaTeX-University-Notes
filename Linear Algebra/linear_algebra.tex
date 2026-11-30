@@ -1133,6 +1133,9 @@ right=15mm]{geometry}
 		Отсюда $z_1w_1+\ldots+z_nw_n=\vv{0}\implies w_1,\ldots,w_n$ линейно зависимы.
 	\end{proof}
 \end{lemma}
+
+\subsection{Базис}
+
 \begin{definition}
 	Подмножество (система векторов) $S\subseteq V$ называется базисом
 	векторного пространства $V$, если $S$ линейно независимо и $\langle
@@ -1246,5 +1249,149 @@ right=15mm]{geometry}
 		противоречие.
 	\end{proof}
 \end{statement}
-
+\begin{statement}
+	Пусть $\dim V<\infty,\ v_1,\ldots,v_m\in V$ -- линейно независимая
+	система, тогда её можно дополнить до базиса пространства $V$.
+\end{statement}
+\begin{consequence}\label{Базис размера n}
+	Если $\dim V=n$ и векторы $v_1,\ldots,v_n\in V$ линейной независимы,
+	то $v_1,\ldots,v_n$ образуют базис в $V$.
+\end{consequence}
+\begin{lemma}\label{Добавленный вектор независим или лежит в оболочке}
+	Пусть $v_1,\ldots,v_m\in V$ линейно независимы, тогда $\forall v\in
+	V$ либо $v_1,\ldots,v_m,v$ линейно независимы, либо $v\in\langle
+	v_1,\ldots,v_m\rangle$.
+	\begin{proof}
+		Пусть $v_1,\ldots,v_m,v$ линейно зависимы, тогда:
+		\[\exists\,(\alpha_1,\ldots,\alpha_m,\alpha)\neq(0,\ldots,0,0)\colon
+		\alpha_1v_1+\ldots+\alpha_mv_m+\alpha v=\vv{0}\]
+		Поскольку $\alpha_1,\ldots,\alpha_m$ линейно независимы,
+		$\alpha\neq0$, то есть $v\in\langle v_1,\ldots,v_m\rangle$.
+	\end{proof}
+\end{lemma}
+\begin{statement}
+	Пусть $\dim V<\infty$ и $U\subseteq V$ -- подпространство, тогда
+	$\dim U<\infty$ и
+	$\dim U\leqslant \dim V$. При этом $\dim U=\dim V\iff U=V$.
+	\begin{proof}
+		Пусть $\dim V=n$. Если $U=\{\vv{0}\}$, то верно. Пусть
+		$U\neq\{\vv{0}\}$, построим в $U$ конечный базис. Выберем
+		произвольный $v_1\in U\setminus\{\vv{0}\}$, тогда $\langle
+		v_1\rangle\subseteq U$. Если $\langle v_1\rangle=U$, то утверждение
+		верно. Иначе выберем произвольный $v_2\in U\setminus\langle
+		v_1\rangle$, тогда $\langle v_1,v_2\rangle\subseteq U$. Аналогично
+		повторяем до тех пор, пока линейная оболочка векторов не станет
+		равна $U$. По лемме \ref{Добавленный вектор независим или лежит в
+		оболочке} векторы $v_1,v_2,\ldots$ линейно независимы. По ОЛЛЗ
+		процесс закончится не позднее шага $n$. Пусть $v_1,\ldots,v_m$ --
+		результирующая система, тогда $m\leqslant n$, она линейная
+		независима и $\langle v_1,\ldots,v_m\rangle=U$, то есть она
+		является базисом в $U$. Получили $\dim U=m\leqslant n=\dim V$. Если
+		$m=n$, то по следствию \ref{Базис размера n} $v_1,\ldots,v_m$
+		образуют базис в $V\implies U=V$.
+	\end{proof}
+\end{statement}
+\begin{definition}
+	Фундаментальной системой решений для ОСЛУ называется всякий базис
+	пространства её решений.
+\end{definition}
+\begin{algorithm}[Построение одной из ФСР для ОСЛУ]
+	Рассмотрим ОСЛУ $Ax=\vv{0}$, где $A\in\mat_{m\times n}(F)$, пусть
+	$S\subseteq F^n$ -- множество её решений. Тогда приводим $A$ к
+	улучшенному ступенчатому виду $B$. Пусть $r$ -- число ненулевых
+	строк в $B$, тогда получаем $r$ главных и $n-r$ свободных
+	неизвестных. Будем считать, что $x_1,\ldots,x_r$ -- главные, а
+	$x_{r+1},\ldots,x_n$ -- свободные неизвестные. Тогда общее решение
+	для системы имеет вид:
+	\[
+		\begin{cases}
+			x_1=c_{11}x_{r+1}+c_{12}x_{r+2}+\ldots+c_{1,n-r}x_n\\
+			x_2=c_{21}x_{r+1}+c_{22}x_{r+2}+\ldots+c_{2,n-r}x_n\\
+			\makebox[70mm]{\dotfill}\\
+			x_r=c_{r,1}x_{r+1}+c_{r,2}x_{r+2}+\ldots+c_{r,n-r}x_n
+	\end{cases}\]
+	Рассмотрим следующие решения:
+	\[u_1=
+		\begin{pmatrix}
+			c_{11}\\c_{21}\\\vdots\\c_{r,1}\\1\\0\\\vdots\\0
+		\end{pmatrix},\ u_2=
+		\begin{pmatrix}
+			c_{12}\\c_{22}\\\vdots\\c_{r,2}\\0\\1\\\vdots\\0
+		\end{pmatrix},\ldots,\ u_{n-r}=
+		\begin{pmatrix}
+			c_{1,n-r}\\c_{2,n-r}\\\vdots\\c_{r,n-r}\\0\\0\\\vdots\\1
+	\end{pmatrix}\]
+	По построению $u_1,\ldots,u_{n-r}\in S$. Пусть
+	$\alpha_1u_1+\ldots+\alpha_{n-r}u_{n-r}=\vv{0}$ для некоторых
+	$\alpha_1,\ldots,\alpha_{n-r}\in F$. Тогда $\forall
+	k\geqslant1\ (r+k)$-я координата в левой части равна
+	$\alpha_k\implies\alpha_k=0\implies\alpha_1=\ldots=\alpha_{n-r}=0$.
+	Так как $u_1,\ldots,u_{n-r}\in S$, то $\langle
+	u_1,\ldots,u_{n-r}\rangle\subseteq S$. Пусть $u\in S$ --
+	произвольный вектор, тогда $u$ имеет вид
+	$(*,\ldots,*,\alpha_1,\ldots,\alpha_{n-r})^T$. Рассмотрим вектор
+	$v=u-\alpha_1u_1-\ldots-\alpha_{n-r}u_{n-r}$. Тогда $v\in S$, но $v$
+	имеет вид $(*,\ldots,*,0\ldots,0)^T$. Из формул общего решения
+	получаем $v=\vv{0}\implies
+	u=\alpha_1u_1+\ldots+\alpha_{n-r}u_{n-r}$, то есть
+	$S\subseteq\langle u_1,\ldots,u_{n-r}\rangle\implies \langle
+	u_1,\ldots,u_{n-r}\rangle=S$. Получили, что $u_1,\ldots,u_{n-r}$
+	линейно независимы и их линейная оболочка равна $S$, то есть
+	$u_1,\ldots,u_{n-r}$ -- ФСР.
+\end{algorithm}
+\begin{definition}
+	Пусть $V$ -- векторное пространство над $F$, $\dim V<\infty$. Рангом
+	системы $S\subseteq V$ называется наибольшее число вектор в линейной
+	независимой подсистеме системы $S$:
+	\[\rk S=\max\left\{\abs{S'}\mid S'\subseteq S\text{ линейно
+	независимо}\right\}\]
+\end{definition}
+\begin{lemma}
+	\[\rk S=\dim\langle S\rangle\]
+	\begin{proof}
+		Пусть $\rk S=r$ и векторы $v_1,\ldots,v_r\in S$ линейно независимы,
+		тогда $\forall v\in S\ v_1,\ldots,v_r,v$ линейно зависимы, то есть
+		$v\in\langle v_1,\ldots,v_r\rangle$. Тогда $S\subseteq\langle
+		v_1,\ldots,v_r\rangle\implies \langle S\rangle\subseteq \langle
+		v_1,\ldots,v_r\rangle$. Так как $v_1,\ldots,v_r\in S$, $\langle
+		v_1,\ldots,v_r\rangle\subseteq\langle S\rangle$. Получили, что
+		$\langle S\rangle=\langle v_1,\ldots,v_r\rangle$, то есть
+		$v_1,\ldots,v_r$ -- базис в $\langle S\rangle\implies \dim\langle
+		S\rangle=r=\rk S$.
+	\end{proof}
+\end{lemma}
+\begin{definition}
+	Пусть $A\in\mat_{m\times n}(F)$. Столбцовым рангом матрицы $A$
+	называется ранг $\rk\{A^{(1)},\ldots,A^{(n)}\}$ системы её столбцов
+	$A^{(1)},\ldots,A^{(n)}\subseteq
+	F^m$.
+\end{definition}
+\begin{definition}
+	Пусть $A\in\mat_{m\times n}(F)$. Строковым рангом матрицы $A$
+	называется ранг $\rk\{A_{(1)},\ldots,A_{(m)}\}$ системы её строк
+	$A_{(1)},\ldots,A_{(m)}\subseteq
+	F^n$.
+\end{definition}
+\begin{lemma}
+	При элементарных преобразованиях строк матрицы сохраняются все
+	линейные зависимости между столбцами.
+	\begin{proof}
+		Пусть $A\in\mat_{m\times n}(F)$, $B$ -- это матрица $A$ после
+		элементарных преобразований строк, тогда:
+		\[\alpha_1A^{(1)}+\ldots+\alpha_nA^{(n)}=\vv{0}\iff A
+			\begin{pmatrix}
+				\alpha_1\\\vdots\\\alpha_n
+		\end{pmatrix}=\vv{0}\]
+		Тогда $(\alpha_1,\ldots,\alpha_n)^T$ -- решение ОСЛУ $Ax=\vv{0}$, а
+		значит и $Bx=\vv{0}$, то есть:
+		\[\alpha_1B^{(1)}+\ldots+\alpha_nB^{(n)}=\vv{0}\]
+	\end{proof}
+\end{lemma}
+\begin{consequence}
+	При $1\leqslant i_1<\ldots<i_k\leqslant n$ столбцы
+	$A^{(i_1)},\ldots,A^{(i_k)}$ матрицы $A\in\mat_{m\times n}(F)$
+	линейно независимы тогда и только тогда, когда столбцы
+	$B^{(i_1)},\ldots,B^{(i_k)}$ матрицы $B$, являющейся матрицей $A$
+	после применения элементарных преобразований строк, линейно независимы.
+\end{consequence}
 \end{document}
