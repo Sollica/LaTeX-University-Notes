@@ -1357,7 +1357,7 @@ right=15mm]{geometry}
 		стороны, то есть $f'(c)=0$.
 	\end{proof}
 \end{theorem}
-\begin{theorem}[Ролля]
+\begin{theorem}[Ролль]
 	Пусть $f$ непрерывна на $[a,b]$ и дифференцируема в каждой точке
 	$(a,b)$. Если $f(a)=f(b)$, то найдётся $c\in(a,b)\colon f'(c)=0$.
 	\begin{proof}
@@ -1365,6 +1365,96 @@ right=15mm]{geometry}
 		$M$ минимума и максимума соответственно. Если $m,M\in\{a,b\}$, то
 		$f$ -- постоянная функция. Если $m\in(a,b)$ или $M\in(a,b)$, то по
 		теореме Ферма $f'(m)=0$ или $f'(M)=0$.
+	\end{proof}
+\end{theorem}
+\begin{theorem}[Лагранж]
+	Пусть $f$ непрерывна на $[a,b]$ и дифференцируема в каждой точке
+	$(a,b)$, тогда:
+	\[\exists\,c\in(a,b)\colon f'(c)=\frac{f(b)-f(a)}{b-a}\]
+	\begin{proof}
+		Рассмотрим функцию:
+		\[g(x)=f(x)-\frac{f(b)-f(a)}{b-a}x\qquad g(a)=\frac{f(a)b-f(b)a}{b-a}=g(b)\]
+		$g(x)\in C[a,b]$, а также $g(x)\in D[a,b]$, тогда по теореме Ролля
+		$\exists\,c\in(a,b)\colon g'(c)=0$:
+		\[g'(c)=f'(c)-\frac{f(b)-f(a)}{b-a}=0\iff f'(c)=\frac{f(b)-f(a)}{b-a}\]
+	\end{proof}
+\end{theorem}
+\begin{consequence}
+	Пусть $f$ дифференцируема в каждой точке $(a,b)$, тогда $f$ не
+	убывает (не возрастает) на $(a,b)$ тогда и только тогда, когда
+	$\forall x\in(a,b)\ f'(x)\geqslant0$ ($f'(x)\leqslant0$). Кроме
+	того, если $\forall x\in (a,b)\ f'(x)>0$ ($f'(x)<0$), то $f$ строго
+	возрастает (убывает) на $(a,b)$.
+	\begin{proof}
+		Пусть $\forall x\leqslant y\in(a,b)\ f(x)\leqslant f(y)$. Тогда по
+		определению производной:
+		\[f'(x)=\lim_{y\to x}\frac{f(y)-f(x)}{y-x}\geqslant0\]
+		Пусть $\forall \xi\in (a,b)\ f'(\xi)\geqslant0$, $x\leqslant
+		y\in(a,b)$. Тогда по теореме Лагранжа:
+		\[\exists\,\xi\in(x,y)\colon
+		\frac{f(y)-f(x)}{y-x}=f'(\xi)\geqslant0\implies f(x)\leqslant f(y)\]
+	\end{proof}
+\end{consequence}
+\begin{consequence}
+	Если $f$ дифференцируема в каждой точке $(a,b)$ и $\forall x\in
+	(a,b)\ f'(x)=0$, то $f$ -- постоянная на $(a,b)$ функция.
+\end{consequence}
+\begin{consequence}
+	Пусть $f$ непрерывна на $[x_0,x_0+\delta]$ и дифференцируема на
+	$(x_0,x_0+\delta)$. Пусть существует $f'(x_0+0)$, тогда существует
+	односторонняя производная $f'_+(x_0)=f'(x_0+0)$. Аналогично если $f$
+	непрерывна на $[x_0-\delta,x_0]$ и дифференцируема на
+	$(x_0-\delta,x_0)$, а также существует $f(x_0-0)$, то существует
+	$f'_-(x_0)=f'(x_0-0)$.
+	\begin{proof}
+		По определению односторонней производной:
+		\[f'_+(x_0)=\lim_{x\to x_0+0}\frac{f(x)-f(x_0)}{x-x_0}\]
+		Тогда по теореме Лагранжа:
+		\[\exists\,\xi(x)\in(x_0,x)\colon\frac{f(x)-f(x_0)}{x-x_0}=f'(\xi(x))\]
+		Рассмотрим односторонний предел:
+		\[\lim_{x\to x_0+0}f'(\xi(x))=\lim_{\xi\to x_0+0}f'(\xi)=f'(x_0+0)=f'_+(x_0)\]
+	\end{proof}
+\end{consequence}
+\begin{consequence}
+	Пусть $f$ непрерывна в $B_\delta(x_0)$ и дифференцируема в
+	$B'_\delta(x_0)$, а также существует $\lim\limits_{x\to x_0}f'(x)$,
+	тогда существует производная $f'(x_0)=\lim\limits_{x\to x_0}f'(x)$.
+\end{consequence}
+\begin{theorem}[Коши]
+	Пусть $f$ и $g$ непрерывны на $[a,b]$ и дифференцируемы в каждой
+	точке $(a,b)$, тогда:
+	\[\exists\,c\in(a,b)\colon \frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}\]
+	\begin{proof}
+		Рассмотрим функцию:
+		\[\Phi(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)\qquad\Phi(a)=f(b)g(a)-g(b)f(a)=\Phi(b)\]
+		$\Phi(x)\in C[a,b]$, а также $\Phi(x)\in D[a,b]$, тогда по теореме Ролля
+		$\exists\,c\in(a,b)\colon \Phi'(c)=0$:
+		\[\Phi'(c)=(f(b)-f(a))g'(c)-(g(b)-g(a))f'(c)=0\iff
+		\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}\]
+	\end{proof}
+\end{theorem}
+\begin{theorem}
+	Пусть функции $x=\varphi(t),\ y=\psi(t)$ дифференцируемы на
+	$(\alpha,\beta)$, причём $\varphi$ строго монотонна на
+	$(\alpha,\beta)$ и $\forall t\in(\alpha,\beta)\ \varphi'(t)\neq0$, тогда:
+	\begin{enumerate}
+		\item Данная система определяет $y$ как однозначную
+			дифференцируемую функцию от $x$ (на соответствующем интервале изменения $x$):
+			\[
+				\begin{cases}
+					x=\varphi(t)\\
+					y=\psi(t)\\
+					t\in(\alpha,\beta)
+			\end{cases}\]
+		\item Производная этой функции вычисляется по формуле:
+			\[y'_x=\frac{y'_t}{x'_t}=\frac{\psi'(t)}{\varphi'(t)}\]
+	\end{enumerate}
+	\begin{proof}
+		Поскольку $\varphi$ строго монотонна, у неё есть обратная
+		$t(x)=\varphi^{-1}(x)$. Тогда $t'_x=\frac{1}{x'_t}$. Тогда
+		рассмотрим $y$ как сложную функцию от $x$:
+		\[y(x)=\psi(t(x))\implies y'_x=y'_t\cdot
+		t_x'=y'_t\cdot\frac{1}{x'_t}=\frac{y'_t}{x_t'}\]
 	\end{proof}
 \end{theorem}
 \end{document}
