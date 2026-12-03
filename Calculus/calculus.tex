@@ -1457,4 +1457,83 @@ right=15mm]{geometry}
 		t_x'=y'_t\cdot\frac{1}{x'_t}=\frac{y'_t}{x_t'}\]
 	\end{proof}
 \end{theorem}
+\begin{definition}
+	Пусть функция $f$ определена в некоторой окрестности $a$. Пусть
+	производная $(n-1)$-го порядка $f^{n-1}$ определена в некоторой
+	окрестности точки $a$ и является дифференцируемой в точке $a$, тогда:
+	\[f^{(n)}(a)\coloneq\left(f^{n-1}\right)'(a),\ f^{(0)}=f\]
+\end{definition}
+\begin{statement}
+	Пусть $f,g$ дифференцируемы $n$ раз в точке $a$, тогда $f\cdot g$
+	дифференцируема $n$ раз в точке $a$, а также:
+	\[(fg)^{(n)}(a)=\sum_{k=0}^{n}C_n^kf^{(k)}(a)g^{(n-k)}(a)\]
+	\begin{proof}
+		Заметим, что для $n=0$ и $n=1$ верно:
+		\[(fg)^{(0)}=fg\qquad (fg)^(1)=f'g+g'f\]
+		Пусть верно для $n$, рассмотрим для $n+1$:
+		\begin{multline*}
+			(fg)^{(n+1)}=\left((fg)^{(n)}\right)'=\left(\sum_{k=0}^{n}C_n^kf^{(k)}g^{(n-k)}\right)'=\sum_{k=0}^{n}C_n^k\left(f^{(k)}g^{(n-k)}\right)'=\\
+			=\sum_{k=0}^{n}C_n^k\left(f^{(k+1)}g^{(n-k)}+f^{(k)}g^{(n+1-k)}\right)=\sum_{k=1}^{n+1}C_n^{k-1}f^{(k)}g^{(n+1-k)}+\sum_{k=0}^{n}C_n^kf^{(k)}g^{(n+1-k)}=\\
+			=C_n^nf^{(n+1)}g^{(0)}+\sum_{k=1}^{n}C_n^{k-1}f^{(k)}g^{(n+1-k)}+\sum_{k=1}^{n}C_n^kf^{(k)}g^{(n+1-k)}+C_n^0f^{(0)}g^{(n+1)}=\\
+			=\sum_{k=1}^{n}(C_n^{k-1}+C_n^k)f^{(k)}g^{(n+1-k)}+C_n^0f^{(0)}g^{(n+1)}+C_n^nf^{(n+1)}g^{(0)}=\\
+			=\sum_{k=1}^{n}C_{n+1}^kf^{(k)}g^{(n+1-k)}+C_{n+1}^0f^{(0)}g^{(n+1)}+C_{n+1}^{n+1}f^{(n+1)}g^{(0)}
+			=\sum_{k=0}^{n+1}C_n^kf^{(k)}g^{(n-k)}
+		\end{multline*}
+	\end{proof}
+\end{statement}
+\begin{theorem}[Правило Лопиталя]
+	Пусть $f,g$ дифференцируемы на $(a,b)$, а также:
+	\[\lim_{x\to a+0}f(x)=0\quad\lim_{x\to a-0}g(x)=0\quad \forall
+	x\in(a,b)\ g'(x)\neq0\]
+	Тогда выполняется утверждение:
+	\[\lim_{x\to
+		a+0}\frac{f'(x)}{g'(x)}=C\in\R\cup\{-\infty,+\infty\}\implies\lim_{x\to
+	a+0}\frac{f(x)}{g(x)}=\lim_{x\to a+0}\frac{f'(x)}{g'(x)}\]
+	\begin{proof}
+		Доопределим $f(x)$ и $g(x)$ нулём в точке $a$, тогда:
+		\[\forall x\in(a,b)\ f(x),g(x)\in C[a,x]\land f(x),g(x)\in D[a,x]\]
+		Получаем по теореме Коши:
+		\[\exists\,\xi(x)\in(a,x)\colon
+		\frac{f(x)-f(a)}{g(x)-f(a)}=\frac{f(x)}{g(x)}=\frac{f'(\xi)}{g'(\xi)}\]
+		Отсюда выполняется равенство:
+		\[\lim_{x\to a+0}\frac{f(x)}{g(x)}=\lim_{x\to
+		a+0}\frac{f'(\xi(x))}{g'(\xi(x))}=\lim_{\xi\to a+0}\frac{f'(\xi)}{g'(\xi)}=C\]
+	\end{proof}
+\end{theorem}
+\begin{consequence}
+	Пусть $f,g$ дифференцируемы на $(A,+\infty)$, а также:
+	\[\lim_{x\to+\infty}f(x)=0\quad \lim_{x\to+\infty}g(x)=0\quad
+	\forall x\in(A,+\infty)\ g'(x)\neq0\]
+	Тогда выполняется утверждение:
+	\[\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=C\in\R\cup\{-\infty,+\infty\}\implies\lim_{x\to+\infty}\frac{f(x)}{g(x)}=\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}\]
+	\begin{proof}
+		Пусть $x=\frac{1}{t}$, а также
+		$f_1(t)=f(\frac{1}{t})=f(x),\ g_1(t)=g(\frac{1}{t})=g(x)$, тогда:
+		\[\lim_{t\to0+0}\frac{f_1(t)}{g_1(t)}=\lim_{t\to0+0}\frac{-f'(\frac{1}{t})t^2}{-g'(\frac{1}{t})t^2}=\lim_{t\to0+0}\frac{f'(\frac{1}{t})}{g'(\frac{1}{t})}=\lim_{x\to\infty}\frac{f(x)}{g(x)}\]
+	\end{proof}
+\end{consequence}
+\begin{theorem}[Правило Лопиталя]
+	Пусть $f,g$ дифференцируемы на $(a,b)$, а также:
+	\[\lim_{x\to b-0}g(x)=\infty\quad \forall x\in(a,b)\ g'(x)\neq0\]
+	Тогда выполняет утверждение:
+	\[\lim_{x\to b-0}\frac{f'(x)}{g'(x)}=A\in\R\implies \lim_{x\to
+	b-0}\frac{f(x)}{g(x)}=A\]
+	\begin{proof}
+		Пусть $[x_0,x]\subset(a,b)$, тогда по теореме Коши:
+		\[\exists\,\xi(x)\in[x_0,x]\colon\frac{f'(\xi(x))}{g'(\xi(x))}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}\]
+		Отсюда получаем:
+		\begin{multline*}
+			\frac{f(x)}{g(x)}=\frac{f'(\xi)(g(x)-g(x_0))}{g'(\xi)g(x)}\implies
+			\abs{\frac{f(x)}{g(x)}-A}=\abs{\frac{f'(\xi)(g(x)-g(x_0))}{g'(\xi)g(x)}-A}=\\
+			=\abs{\frac{f'(\xi)}{g'(\xi)}\left(1-\frac{g(x_0)}{g(x)}\right)-A+\frac{f(x_0)}{g(x)}}\leqslant\abs{\frac{f'(\xi)}{g'(\xi)}-A}+\abs{\frac{f'(\xi)}{g'(\xi)}}\cdot\abs{\frac{g(x_0)}{g(x)}}+\abs{\frac{f(x_0)}{g(x)}}<\alpha\varepsilon
+		\end{multline*}
+	\end{proof}
+\end{theorem}
+\begin{consequence}
+	Пусть $f,g$ дифференцируемы на $(A,+\infty)$, а также:
+	\[\lim_{x\to+\infty}f(x)=\infty\quad \lim_{x\to+\infty}g(x)=\infty\quad
+	\forall x\in(A,+\infty)\ g'(x)\neq0\]
+	Тогда выполняется утверждение:
+	\[\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=C\in\R\cup\{-\infty,+\infty\}\implies\lim_{x\to+\infty}\frac{f(x)}{g(x)}=\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}\]
+\end{consequence}
 \end{document}
