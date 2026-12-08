@@ -1329,6 +1329,9 @@ right=15mm]{geometry}
 		\[\lim_{h\to0}\frac{f^{-1}(f(a)+h)-f^{-1}(f(a))}{h}=\lim_{q\to0}\frac{q}{f(a+q)-f(a)}=\frac{1}{f'(a)}\]
 	\end{proof}
 \end{statement}
+
+\subsection{Экстремумы и точки экстремума}
+
 \begin{definition}
 	Пусть $f\colon D\to\R$, точка $c\in D$ называется точкой локального
 	максимума, если:
@@ -1433,6 +1436,9 @@ right=15mm]{geometry}
 		\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}\]
 	\end{proof}
 \end{theorem}
+
+\subsection{Высшие производные}
+
 \begin{theorem}
 	Пусть функции $x=\varphi(t),\ y=\psi(t)$ дифференцируемы на
 	$(\alpha,\beta)$, причём $\varphi$ строго монотонна на
@@ -1536,4 +1542,85 @@ right=15mm]{geometry}
 	Тогда выполняется утверждение:
 	\[\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=C\in\R\cup\{-\infty,+\infty\}\implies\lim_{x\to+\infty}\frac{f(x)}{g(x)}=\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}\]
 \end{consequence}
+\begin{definition}
+	Пусть $f$ дифференцируема $n$ раз в точке $a$. Многочленом Тейлора
+	порядка $n$ функции $f$ называется многочлен:
+	\[T_n(x)=T_n(x; f, a)\coloneq \sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\]
+\end{definition}
+\begin{theorem}[Формула Тейлора с остаточным членом в форме Пеано]
+	Пусть функция $f$ дифференцируема $n$ раз в точке $a$, тогда:
+	\[f(x)=T_n(x)+o\left((x-a)^n\right)\text{ при }x\to a\]
+	\begin{proof}
+		\begin{multline*}
+			\lim_{x\to a}\frac{f(x)-T_n(x)}{(x-a)^n}=\lim_{x\to
+			a}\frac{f'(x)-\sum\limits_{k=1}^{n}\frac{f^{(k)}(a)}{(k-1)!}(x-a)^{k-1}}{n(x-a)^{n-1}}=\lim_{x\to
+			a}\frac{f''(x)-\sum\limits_{k=2}^{n}\frac{f^{(k)}(a)}{(k-2)!}(x-a)^{k-2}}{n(n-1)(x-a)^{n-2}}=\\
+			=\ldots=\lim_{x\to
+			a}\frac{f^{(n-1)}(x)-f^{(n-1)}(a)-f^{(n)}(a)(x-a)}{n!(x-a)}=\lim_{x\to
+			a}\frac{f^{(n-1)}(x)-f^{(n-1)}(a)}{n!(x-a)}-\frac{f^{(n)}(a)}{n!}=0
+		\end{multline*}
+	\end{proof}
+\end{theorem}
+\begin{definition}
+	Частный случай формулы Тейлора в точке $a=0$ называется формулой Маклорена.
+\end{definition}
+\begin{statement}
+	\[e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n)\text{ при }x\to0\]
+	\begin{proof}
+		\[e^x=\sum_{k=0}^{n}\frac{e^0}{k!}x^k+o(x^n)=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n)\]
+	\end{proof}
+\end{statement}
+\begin{statement}
+	\[\sin
+	x=\sum_{k=0}^{n}\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+2})\text{ при }x\to0\]
+	\begin{proof}
+		Верно, так как $\sin^{(k)} x=\sin(x+\frac{\pi k}{2})$, то есть:
+		\[\sin^{(k)} x=
+			\begin{cases}
+				0, & k\equiv 0\pmod{2}\\
+				1, & k\equiv 1\pmod{4}\\
+				-1, & k\equiv 3\pmod{4}\\
+		\end{cases}\]
+		Отсюда разложение верно по формуле Тейлора.
+	\end{proof}
+\end{statement}
+\begin{statement}
+	\[\sin x=\sum_{k=0}^{n}\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n+1})\text{
+	при }x\to0\]
+	\begin{proof}
+		Верно, так как $\cos^{(k)} x=\cos(x+\frac{\pi k}{2})$, то есть:
+		\[\cos^{(k)} x=
+			\begin{cases}
+				0, & k\equiv 1\pmod{2}\\
+				1, & k\equiv 0\pmod{4}\\
+				-1, & k\equiv 2\pmod{4}\\
+		\end{cases}\]
+		Отсюда разложение верно по формуле Тейлора.
+	\end{proof}
+\end{statement}
+\begin{statement}
+	\[(1+x)^\alpha=\sum_{k=0}^{n}\frac{\alpha\cdot(\alpha-1)\cdot\ldots\cdot(\alpha-k+1)}{k!}\cdot
+	x^k+o(x^{n})\text{ при }x\to0\]
+	\begin{proof}
+		Разложение следует из формулы Тейлора.
+	\end{proof}
+\end{statement}
+\begin{theorem}[Единственность разложения по формуле Тейлора]
+	Пусть $\exists\, f^{(n)}(x_0)\in\R$, а также:
+	\[f(x)=\sum_{k=0}^{n}a_k(x-x_0)^k+o((x-x_0)^n)\text{ при }x\to x_0\]
+	Тогда $\forall k\in\{0,\ldots,n\}\ a_k=\frac{f^{(k)}(x_0)}{k!}$.
+	\begin{proof}
+		Пусть при $a_n\neq b_n$ имеем:
+		\[f(x)=\sum_{k=0}^{n}b_k(x-x_0)^k+o((x-x_0)^n)\]
+		Тогда, вычтя одну сумму из другой, получаем:
+		\[f(x)=\sum_{k=0}^{n}(a_k-b_k)(x-x_0)^k+o((x-x_0)^n)=0\]
+		Тогда при $x\to x_0$ получаем $a_0=b_0,\ldots, a_n=b_n$.
+	\end{proof}
+\end{theorem}
+\begin{theorem}[О почленном дифференцировании формулы Тейлора]
+	Пусть $n\geqslant 2$ и $\exists\,f^{(n)}(x_0)\in\R$, а также:
+	\[f(x)=\sum_{k=0}^{n}a_k(x-x_0)^k+o((x-x_0)^n)\text{ при }x\to x_0\]
+	Тогда раскладывается производная:
+	\[f'(x)=\sum_{k=1}^{n}a_kk(x-x_0)^{k-1}+o((x-x_0)^{n-1})\text{ при }x\to x_0\]
+\end{theorem}
 \end{document}
