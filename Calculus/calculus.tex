@@ -1542,6 +1542,9 @@ right=15mm]{geometry}
 	Тогда выполняется утверждение:
 	\[\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=C\in\R\cup\{-\infty,+\infty\}\implies\lim_{x\to+\infty}\frac{f(x)}{g(x)}=\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}\]
 \end{consequence}
+
+\subsection{Ряд Тейлора}
+
 \begin{definition}
 	Пусть $f$ дифференцируема $n$ раз в точке $a$. Многочленом Тейлора
 	порядка $n$ функции $f$ называется многочлен:
@@ -1618,9 +1621,81 @@ right=15mm]{geometry}
 	\end{proof}
 \end{theorem}
 \begin{theorem}[О почленном дифференцировании формулы Тейлора]
-	Пусть $n\geqslant 2$ и $\exists\,f^{(n)}(x_0)\in\R$, а также:
+	Пусть при $n\geqslant 2$\\$\exists\,f^{(n)}(x_0)\in\R$, а также:
 	\[f(x)=\sum_{k=0}^{n}a_k(x-x_0)^k+o((x-x_0)^n)\text{ при }x\to x_0\]
-	Тогда раскладывается производная:
+	Тогда верно разложение:
 	\[f'(x)=\sum_{k=1}^{n}a_kk(x-x_0)^{k-1}+o((x-x_0)^{n-1})\text{ при }x\to x_0\]
+	\begin{proof}
+		Разложим $f'(x)$ по формуле Тейлора, используя единственность
+		такого разложения:
+		\begin{multline*}
+			f'(x)=\sum_{k=0}^{n-1}\frac{f^{(k+1)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^{n-1})=\sum_{k=0}^{n-1}a_{k+1}(k+1)(x-x_0)^k+o((x-x_0)^{n-1})=\\
+			=\sum_{k=1}^{n}a_kk(x-x_0)^{k-1}+o((x-x_0)^{n-1})
+		\end{multline*}
+	\end{proof}
 \end{theorem}
+\begin{theorem}[О почленном интегрировании формулы Тейлора]
+	Пусть $\exists\,f^{(n+1)}(x_0)$, а также:
+	\[f'(x)=\sum_{k=0}^{n}b_k(x-x_0)^k+o((x-x_0)^n)\text{ при }x\to x_0\]
+	Тогда верно разложение:
+	\[f(x)=f(x_0)+\sum_{k=0}^{n}\frac{b_k}{k+1}(x-x_0)^{k+1}+o((x-x_0)^{n+1})\text{
+	при }x\to x_0\]
+	\begin{proof}
+		Аналогично доказательству о почленном дифференцировании.
+	\end{proof}
+\end{theorem}
+\begin{statement}
+	\[\ln(1+x)=\sum_{k=1}^{n}(-1)^{k-1}\frac{x^k}{k}+o(x^n)\text{ при }x\to0\]
+	\begin{proof}
+		\[\left(\ln(1+x)\right)'=\frac{1}{1+x}=\sum_{k=0}^{n}(-1)^kx^k+o(x^n)\implies
+		\ln(1+x)=\ln 1+\sum_{k=0}^{n}\frac{(-1)^k}{k+1}x^{k+1}+o(x^{n+1})\]
+	\end{proof}
+\end{statement}
+\begin{theorem}
+	Пусть $f$ дифференцируема $n$ раз в каждой точке отрезка с концами
+	$a$ и $x$ и её первые $n$ производных являются непрерывными
+	функциями на этом отрезке. Пусть также в каждой точке интервала с
+	концами $a$ и $x$ функция $f$ дифференцируема $(n+1)$ раз. Пусть $g$
+	-- произвольная непрерывная функция на этом отрезке, которая
+	дифференцируема в каждой точке этого интервала, причём $g'(t)\neq0$
+	в каждой точке $t$ данного интервала, тогда:
+	\[\exists\,c\colon f(x)-T_n(x;f,a)=\frac{f^{(n+1)}(c)}{n!\cdot
+	g'(c)}(g(x)-g(a))(x-c)^n\]
+	\begin{proof}
+		Пусть $G(t)$ -- многочлен Тейлора в точке $t$, то есть:
+		\[G(t)=\sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x-t)^k\]
+		Тогда $G(x)=f(x)$, при этом:
+		\[G'(t)=\sum_{k=1}^{n}\left(\frac{f^{(k+1)}(t)}{k!}(x-t)^k-\frac{f^{(k)}(t)}{(k-1)!}(x-t)^{k-1}\right)+f'(t)=\frac{f^{(n+1)}(t)}{n!}(x-t)^n\]
+		По теореме Коши на отрезке с концами $a$ и $x$:
+		\[\exists\,c\colon \frac{G'(c)}{g'(c)}=\frac{f^{(n+1)}(t)}{n!\cdot
+		g'(c)}(x-t)^n=\frac{G(x)-G(a)}{g(x)-g(a)}=\frac{f(x)-T_n(x;f,a)}{g(x)-g(a)}\]
+	\end{proof}
+\end{theorem}
+\begin{definition}
+	Остаточным членом формулы Тейлора называется:
+	\[R_n(x;f,a)\coloneq f(x)-T_n(x;f,a)\]
+\end{definition}
+\begin{definition}[Остаточный член в форме Коши]
+	Пусть $g(t)=t-x$, тогда $g'(c)=1,\ g(x)-g(a)=x-a$, а также:
+	\[R_n(x;f,a)=\frac{f^{(n+1)}(c)}{n!}(x-c)^n(x-a)\]
+\end{definition}
+\begin{definition}[Остаточный член в форме Лагранжа]
+	Пусть $g(t)=(t-x)^{n+1}$, тогда
+	$g'(c)=(n+1)(c-x)^n,\ g(x)-g(a)=-(a-x)^{n+1}$, а также:
+	\[R_n(x;f,a)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}\]
+\end{definition}
+\begin{theorem}
+	Пусть $f$ бесконечно дифференцируема на интервале $(a-r, a+r)$.
+	Пусть для некоторых $C,M>0$ $\forall n\in\N,
+	x\in(a-r,a+r)\ \abs{f^{(n)}(x)}\leqslant CM^b$, тогда:
+	\[\forall x\in(a-r,a+r)\ f(x)=\sum_{k=0}^{\infty}\frac{f^{(k)}(a)}{k!}(x-a)^k\]
+	\begin{proof}
+		\[\abs{f(x)-\sum_{k=0}^{\infty}\frac{f^{(k)}(a)}{k!}(x-a)^k}\leqslant\abs{\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}}\leqslant\abs{\frac{CM^{n+1}r^{n+1}}{(n+1)!}}\to0\]
+	\end{proof}
+\end{theorem}
+\begin{definition}
+	Для функции $f$, бесконечно дифференцируемой в точке $a$, её рядом
+	Тейлора в точке $a$ называется:
+	\[\sum_{k=0}^{\infty}\frac{f^{(k)}(a)}{k!}(x-a)^k\]
+\end{definition}
 \end{document}
