@@ -322,7 +322,7 @@ right=15mm]{geometry}
 	Всякая перестановка $\sigma\in S_n$ представима в виде произведения
 	конечного числа элементарных транспозиций.
 	\begin{proof}
-		Применим сортировку «пузырьком« к $\sigma$, тогда
+		Применим сортировку «пузырьком» к $\sigma$, тогда
 		$\sigma\tau_1\ldots\tau_k=\id$. Умножим равенство справа на
 		$\tau_k\ldots\tau_1$, поскольку $\tau^2=\id$, получаем
 		$\sigma=\tau_k\ldots\tau_1$.
@@ -367,7 +367,7 @@ right=15mm]{geometry}
 \begin{definition}
 	Пусть $A\in M_n$, определителем матрицы $A$ называется величина:
 	\[\det A=\abs{A}=\sum_{\sigma\in S_n}\sgn \sigma\cdot
-	a_{1,\sigma(1)}a_{2,\sigma(2)}\ldots a_{n,\sigma(n)}\]
+	\prod_{i=1}^{n}a_{i,\sigma(i)}\]
 \end{definition}
 
 \subsection{Свойства определителей}
@@ -710,7 +710,7 @@ right=15mm]{geometry}
 	\end{proof}
 \end{consequence}
 
-\section{Поля}
+\section{Поля и пространства}
 
 \begin{definition}
 	Полем называется множество $F$, на котором определены «сложение»\\
@@ -1490,7 +1490,7 @@ right=15mm]{geometry}
 		наибольший порядок ненулевого минора равен $r$ и $S$ -- подматрица
 		в $A$ размера $r\times r$, такая что $\det S\neq 0$. Тогда $\rk
 		S=r\implies \rk A\geqslant \rk S=r$. Пусть столбцовый ранг равен
-		$r$, тогда в $A$ есть линейно независимый набор из $r$ столбцовю
+		$r$, тогда в $A$ есть линейно независимый набор из $r$ столбцов.
 		Пусть $B$ -- подматрица, составленная из этих столбцов, тогда $\rk
 		B=r$, то есть в $B$ можно выбрать линейно независимый набор из $r$
 		строк. Пусть $S$ -- подматрица $B$, составленная из этих строк,
@@ -1538,4 +1538,186 @@ right=15mm]{geometry}
 		ОСЛУ $Ax=\vv{0}$ состоит из $n-r$ векторов, то есть $\dim S=n-r=n-\rk A$.
 	\end{proof}
 \end{statement}
+\begin{statement}
+	Пусть $b_1,\ldots,b_p\in F^n,\ B=(b_1,\ldots, b_p)\in\mat_{n\times
+	p}(F)$. Пусть $a_1,\ldots,a_q$ -- ФСР для ОСЛУ
+	$B^Tx=\vv{0},\ A=(a_1,\ldots,a_q)\in\mat_{n\times q}(F)$, тогда:
+	\[\langle b_1,\ldots,b_p\rangle=\{x\in F^n\mid A^Tx=\vv{0}\}\]
+	\begin{proof}
+		Пусть $S=\{x\in F^n\mid A^Tx=\vv{0}\}$. Заметим, что:
+		\begin{multline*}
+			\forall1\leqslant i\leqslant q\ B^Ta_i=\vv{0}\implies
+			B^TA=\vv{0}\implies A^TB=\vv{0}\implies\\
+			\implies \forall1\leqslant
+			j\leqslant p\ A^Tb=\vv{0}\implies b_1,\ldots,b_p\in S\implies
+			\langle b_1,\ldots,b_p\rangle\subseteq S
+		\end{multline*}
+		Пусть $r=\rk\{b_1,\ldots,b_p\}=\dim\langle
+		b_1,\ldots,b_p\rangle=\rk B=\rk B^T$. Тогда $q=n-\rk B^T=n-r$.
+		Заметим, что $q=\rk\{a_1,\ldots,a_q\}=\rk A=\rk A^T$. Получили, что
+		$\dim S=n-\rk A^T=n-q=n-(n-r)=r$, то есть $\dim\langle
+		b_1,\ldots,b_p\rangle=\dim S\implies\langle b_1,\ldots,b_p\rangle=S$.
+	\end{proof}
+\end{statement}
+\begin{consequence}
+	Всякое подпространство в $F^n$ является множеством решений некоторой
+	однородной системы линейных уравнений.
+\end{consequence}
+\begin{definition}
+	Пусть $V$ -- векторное пространство над $F$, $\dim V=n<\infty$,
+	$(e_1,\ldots,e_n)$ -- какой-то базис в $V$. Скаляры $x_1,\ldots,x_n$
+	в разложении $\forall v\in V\ v=x_1e_1+\ldots+x_ne_n$ называются
+	координатами вектора $v$ относительно базиса $(e_1,\ldots,e_n)$.
+\end{definition}
+\begin{statement}
+	Пусть $(e_1,\ldots,e_n)$ -- какой-то базис в векторном пространстве
+	$V$, $(e_1',\ldots,e_n')$ -- какой-то набор из $n$ векторов $V$, причём:
+	\[
+		\begin{cases}
+			e_1'=c_{11}e_1+\ldots+c_{n1}e_n\\
+			e_2'=c_{12}e_1+\ldots+c_{n2}e_n\\
+			\makebox[43mm]{\dotfill}\\
+			e_n'=c_{1n}e_1+\ldots+c_{nn}e_n
+	\end{cases}\]
+	Эта запись эквивалентна $(e_1',\ldots,e_n')=(e_1,\ldots,e_n)\cdot C$, где $C\in
+	M_n(F)$. Тогда $(e_1',\ldots,e_n')$ -- базис в $V$ тогда и только
+	тогда, когда $\det C\neq0$.
+	\begin{proof}
+		Пусть $(e_1',\ldots,e_n')$ -- базис $V$, тогда
+		$(e_1,\ldots,e_n)=(e_1',\ldots,e_n')\cdot C'$ для некоторой $C'\in
+		M_n$. В таком случае $(e_1,\ldots,e_n)=(e_1,\ldots,e_n)\cdot C\cdot
+		C'$. Так как $e_1,\ldots,e_n$ линейно
+		независимы, $C\cdot C'=E\implies \det C\cdot \det C'=1\implies \det
+		C\neq0$.\par
+
+		Пусть $\det C\neq0$. Достаточно показать, что $e_1',\ldots,e_n'$
+		линейно независимы. Пусть $\alpha_1e_1'+\ldots+\alpha_ne_n'=\vv{0}$, тогда:
+		\[\vv{0}=
+			\begin{pmatrix}
+				e_1' & \ldots & e_n'
+			\end{pmatrix}\cdot
+			\begin{pmatrix}
+				\alpha_1\\\vdots\\\alpha_n
+			\end{pmatrix}=
+			\begin{pmatrix}
+				e_1 & \ldots & e_n
+			\end{pmatrix}\cdot C\cdot
+			\begin{pmatrix}
+				\alpha_1\\\vdots\\\alpha_n
+		\end{pmatrix}\]
+		Так как $e_1,\ldots,e_n$ линейно независимы:
+		\[C\cdot
+			\begin{pmatrix}
+				\alpha_1\\\vdots\\\alpha_n
+			\end{pmatrix}=\vv{0}\quad \det C\neq0\implies
+			\exists\,C^{-1}\implies C^{-1}\cdot C\cdot
+			\begin{pmatrix}
+				\alpha_1\\\vdots\\\alpha_n
+			\end{pmatrix}=C^{-1}\cdot\vv{0}\implies
+			\begin{pmatrix}
+				\alpha_1\\\vdots\\\alpha_n
+		\end{pmatrix}=\vv{0}\]
+	\end{proof}
+\end{statement}
+\begin{definition}
+	Пусть $(e_1,\ldots,e_n),\ (e_1',\ldots,e_n')$ -- два базиса $V$,
+	то есть:
+	\[(e_1',\ldots,e_n')=(e_1,\ldots,e_n)\cdot C,\ C\in
+	M_n(F),\ \det C\neq0\]
+	Матрица $C$ называется матрицей перехода от
+	базиса $(e_1,\ldots,e_n)$ к базису $(e_1',\ldots,e_n')$.\par
+
+	\textit{Замечание:} $(e_1',\ldots,e_n')\cdot
+	C^{-1}=(e_1,\ldots,e_n)$, то есть $C^{-1}$ -- матрица перехода от
+	базиса $(e_1',\ldots,e_n')$ к базису $(e_1,\ldots,e_n)$.
+\end{definition}
+\begin{statement}
+	Пусть $(e_1,\ldots,e_n),\ (e_1',\ldots,e_n')$ -- два базиса $V$.
+	Пусть $v\in V$, тогда если
+	$v=x_1e_1+\ldots+x_ne_n=x_1'e_1'+\ldots+x_N'e_n'$, то:
+	\[
+		\begin{pmatrix}
+			x_1\\\vdots\\x_n
+		\end{pmatrix}=C\cdot
+		\begin{pmatrix}
+			x_1'\\\vdots\\x_n'
+	\end{pmatrix}\]
+	\begin{proof}
+		\[v=
+			\begin{pmatrix}
+				e_1 & \ldots & e_n
+			\end{pmatrix}\cdot
+			\begin{pmatrix}
+				x_1\\\vdots\\x_n
+			\end{pmatrix}=
+			\begin{pmatrix}
+				e_1' & \ldots & e_n'
+			\end{pmatrix}\cdot
+			\begin{pmatrix}
+				x_1'\\\vdots\\x_n'
+			\end{pmatrix}=
+			\begin{pmatrix}
+				e_1 & \ldots & e_n
+			\end{pmatrix}\cdot C\cdot
+			\begin{pmatrix}
+				x_1'\\\vdots\\x_n'
+		\end{pmatrix}\]
+		Так как $e_1,\ldots,e_n$ линейно независимы, получаем искомую формулу.
+	\end{proof}
+\end{statement}
+\begin{statement}
+	Пусть $V$ -- векторное пространство, $U,W\subseteq V$ --
+	подпространства $V$, тогда $U\cap W$ -- также подпространство.
+\end{statement}
+\begin{definition}
+	Сумма двух подпространств $U,W$ представляет собой:
+	\[U+W=\{u+w\mid u\in U,\ w\in W\}\]
+\end{definition}
+\begin{statement}
+	Пусть $V$ -- векторное пространство, $U,W\subseteq V$ --
+	подпространства $V$, тогда $U+W$ -- также подпространство.
+\end{statement}
+\begin{statement}
+	Пусть $V$ -- векторное пространство, $U,W\subseteq V$ --
+	подпространства $V$, тогда:
+	\[U\cap W\subseteq U,W\subseteq U+W\implies \dim(U\cap
+	W)\leqslant\dim(U),\dim(W)\leqslant\dim(U+W)\]
+\end{statement}
+\begin{theorem}
+	Пусть $V$ -- векторное пространство, $U,W\subseteq V$ --
+	подпространства $V$, тогда:
+	\[\dim(U\cap W)+\dim(U+W)=\dim U+\dim W\]
+	\begin{proof}
+		Пусть $\dim(U\cap W)=p, \dim U=q, \dim W=r$, пусть
+		$a=\{a_1,\ldots,a_p\}$ -- базис в $U\cap W$. Дополним его векторами
+		$b=\{b_1,\ldots,b_{q-p}\}$ до базиса $a\cup b$ в $U$. Аналогично
+		дополним его векторами $c=\{c_1,\ldots,c_{r-p}\}$ до базиса $a\cup
+		c$ в $W$. Покажем, что
+		$a_1,\ldots,a_p,b_1,\ldots,b_{q-p},c_1,\ldots,c_{r-p}$ -- базис в $U+W$.\par
+
+		Заметим, что $\langle a\cup b\cup c\rangle\subseteq U+W$, так как
+		$a\cup b\cup c\subseteq U+W$. Пусть $v\in U+W$, тогда $v=u|w, u\in
+		U, w\in W$. При этом $u\in\langle a\cup b\rangle\subseteq\langle
+		a\cup b\cup c\rangle$, $w\in\langle a\cup c\rangle\subseteq\langle
+		a\cup b\cup c\rangle$. То есть $u+w\in\langle a\cup b\cup
+		c\rangle\implies U+W\subseteq\langle a\cup b\cup c\rangle$. Пусть выполняется:
+		\[\alpha_1a_1+\ldots+\alpha_pa_p+\beta_1b_1+\ldots+\beta_{q-p}b_{q-p}+\gamma_1c_1+\ldots+\gamma_{r-p}c_{r-p}=\vv{0}\]
+		Пусть
+		$x=\alpha_1a_1+\ldots+\alpha_pa_p,\ y=\beta_1b_1+\ldots+\beta_{q-p}b_{q-p},\ z=\gamma_1c_1+\ldots+\gamma_{r-p}c_{r-p}$.
+		Тогда $z=-x-y\in U$. С другой стороны, $z\in W$, то есть $z\in
+		U\cap W$, тогда
+		$z=\gamma_1c_1+\ldots+\gamma_{r-p}c_{r-p}=\lambda_1a_1+\ldots+\lambda_pa_p\implies
+		\lambda_1a_1+\ldots+\lambda_pa_p-\gamma_1c_1-\ldots-\gamma_{r-p}c_{r-p}=\vv{0}$.
+		Получили линейную комбинацию векторов базиса $W$, равную нулю, то есть:
+		\[\lambda_1=\ldots=\lambda_p=\gamma_1=\ldots=\gamma_{r-p}=0\]
+		Поскольку $z=\vv{0}$, получаем, что:
+		$x+y=\alpha_1a_1+\ldots+\alpha_pa_p+\beta_1b_1+\ldots+\beta_{q-p}b_{q-p}=\vv{0}$
+		Это линейная комбинация векторов базиса $U$, равная нулю, то есть:
+		\[\alpha_1=\ldots=\alpha_p=\beta_1=\ldots=\beta_{q-p}=\gamma_1=\ldots=\gamma_{r-p}=0\]
+		Получили, что
+		$a_1,\ldots,a_p,b_1,\ldots,b_{q-p},c_1,\ldots,c_{r-p}$ линейно
+		независимы, то есть это базис в $U+W$, откуда:
+		\[\dim(U+W)=p+(q-p)+(r-p)=q+r-p=\dim U+\dim W-\dim(U\cap W)\]
+	\end{proof}
+\end{theorem}
 \end{document}
